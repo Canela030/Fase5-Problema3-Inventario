@@ -1,23 +1,22 @@
 # Problema 3: Inventario - Reabastecimiento
-# Formato: [Código, Nombre, Stock actual, Stock mínimo, Stock ideal]
+# Matriz: [Código del artículo, Nombre del artículo, Stock actual, Stock mínimo requerido]
 
 inventario = [
-    ["R001", "Camiseta básica unicolor", 8, 15, 40],
-    ["R002", "Sudadera", 10, 12, 25],
-    ["R003", "Pantalón jean", 5, 10, 25],
-    ["R004", "Medias pack x3", 12, 15, 40],
-    ["R005", "Gorro de lana", 4, 8, 15],
-    ["R006", "Chaqueta ligera", 18, 12, 20]
+    ["001", "Camiseta básica unicolor", 18, 20],
+    ["002", "Sudadera", 10, 15],
+    ["003", "Pantalón jean", 12, 15],
+    ["004", "Medias pack x3", 22, 25],
+    ["005", "Gorro de lana", 9, 10],
+    ["006", "Chaqueta ligera", 30, 15]
 ]
 
-def cantidad_a_pedir(stock_actual, stock_minimo, stock_ideal):
-    # Si está por debajo del mínimo, pedimos hasta llegar al ideal
-    if stock_actual < stock_minimo:
-        return stock_ideal - stock_actual
-    else:
-        return 0
+def calcular_pedido(inventario):
+    for articulo in inventario:
+        codigo, nombre, stock_actual, stock_minimo = articulo
+        if stock_actual < stock_minimo:
+            cantidad_pedir = stock_minimo - stock_actual
+        else:
+            cantidad_pedir = 0
+        print(f"{nombre}: {cantidad_pedir} unidades por pedir")
 
-print("=== ARTÍCULOS A REABASTECER ===")
-for codigo, nombre, actual, minimo, ideal in inventario:
-    pedir = cantidad_a_pedir(actual, minimo, ideal)
-    print(f"{nombre}: {pedir} unidades por pedir")
+calcular_pedido(inventario)
